@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: microservices101-service-discovery
+  profile:
+    active: dev
+
+server:
+  port: 8761
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false

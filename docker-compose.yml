@@ -1,0 +1,26 @@
+services:
+  eureka:
+    build: ./microservices101-eureka-server
+    ports:
+      - "8761:8761"
+
+  product-service:
+    build: ./microservices101-product-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - eureka
+
+  order-service:
+    build: ./microservices101-order-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - eureka
+
+  gateway:
+    build: ./microservices101-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - eureka
